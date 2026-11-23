@@ -225,7 +225,7 @@ export function MainDisplayContainer({ initialData }: MainDisplayContainerProps)
       />
 
       {/* 4. THE MAIN DISPLAY: Totally Transparent with Generated Dynamic Borders */}
-      <div className="relative z-10 w-[95vw] sm:w-[88vw] md:w-[80vw] lg:w-[70vw] h-[82vh] sm:h-[78vh] md:h-[74vh] max-w-5xl rounded-3xl p-4 sm:p-7 md:p-9 mt-8 sm:mt-10 md:mt-0 flex flex-col justify-between overflow-hidden bg-transparent">
+      <div className={`relative z-10 w-[95vw] sm:w-[88vw] md:w-[80vw] lg:w-[70vw] h-[82vh] sm:h-[78vh] md:h-[74vh] max-w-5xl rounded-3xl mt-8 sm:mt-10 md:mt-0 flex flex-col justify-between overflow-hidden bg-transparent ${activeSection.id === "projects" ? "p-0" : "p-4 sm:p-7 md:p-9"}`}>
         {/* Dynamic Generated SVG Borders (Matching Reference Photo) */}
         <GeneratedBorderFrame
           progress={renderProgress}
@@ -278,18 +278,20 @@ export function MainDisplayContainer({ initialData }: MainDisplayContainerProps)
           </AnimatePresence>
         </div>
 
-        {/* Display Frame Footer Meta (Transparent Minimalist Style) */}
-        <div className="relative z-10 flex items-center justify-between pt-3 border-t border-white/[0.08] text-[11px] font-mono text-zinc-400 select-none">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse" />
-            <span className="text-zinc-300 font-medium">Section {activeSection.number} · {activeSection.label}</span>
-          </div>
+        {/* Display Frame Footer Meta — hidden when projects section is active (overlay has its own nav) */}
+        {activeSection.id !== "projects" && (
+          <div className="relative z-10 flex items-center justify-between pt-3 border-t border-white/[0.08] text-[11px] font-mono text-zinc-400 select-none">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse" />
+              <span className="text-zinc-300 font-medium">Section {activeSection.number} · {activeSection.label}</span>
+            </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline text-zinc-500">Scroll or click Docker to switch</span>
-            <span className="text-amber-400 font-bold tracking-wider">{activeSection.number} / {String(NAV_SECTIONS.length).padStart(2, "0")}</span>
+            <div className="flex items-center gap-3">
+              <span className="hidden sm:inline text-zinc-500">Scroll or click Docker to switch</span>
+              <span className="text-amber-400 font-bold tracking-wider">{activeSection.number} / {String(NAV_SECTIONS.length).padStart(2, "0")}</span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* 5. Belt Light Effect Control (Admin / Interactive Switcher) */}

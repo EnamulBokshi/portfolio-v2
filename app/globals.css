@@ -56,6 +56,27 @@
   border: 1px solid var(--glass-border);
 }
 
+/* Luminous Text Glow Utilities */
+.text-glow-white {
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.65), 0 0 32px rgba(255, 255, 255, 0.35);
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.75), 0 0 28px rgba(245, 158, 11, 0.4);
+}
+
+.text-glow-subtle {
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.45), 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.box-glow-amber {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.25), 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.box-glow-white {
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.15), 0 15px 40px rgba(0, 0, 0, 0.9);
+}
+
 .glass-panel-hover {
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
