@@ -109,6 +109,39 @@ async function main() {
   // 5. Seed Starter Projects (Multiple to showcase 3-primary + pagination)
   const defaultProjects = [
     {
+      slug: "smart-bus-monitoring-system",
+      title: "Smart Bus Monitoring System",
+      summary: "Real-time IoT bus tracking with YOLO-powered violation detection, live GPS telemetry, geofencing, and a full passenger ETA portal.",
+      description: "Five-layer architecture: ESP32-S3 CAM + NEO-M8N GPS for telemetry and on-demand image capture. Firebase Realtime Database relays position, speed, and heading to an Express.js backend handling Kalman filtering and geofencing via Turf.js. YOLO11n-cls classifier (via ONNX Runtime in-process) confirms or dismisses stop-zone violations. PostgreSQL/Prisma persistence feeds a Next.js admin dashboard and a passenger search/ETA view.",
+      techTags: ["ESP32-S3", "YOLO11n", "ONNX Runtime", "Firebase", "Express.js", "Turf.js", "Next.js", "PostgreSQL", "Prisma", "TypeScript", "Kalman Filter", "Socket.io"],
+      liveUrl: null,
+      repoUrl: null,
+      featured: true,
+      order: 0,
+    },
+    {
+      slug: "ora-voice-sales-agent",
+      title: "ORA — Voice-First AI Sales Agent",
+      summary: "Multi-tenant, voice-first autonomous sales agent delivered as a single <script> embed with real-time Gemini Live audio streaming and full commerce checkout.",
+      description: "ORA is a SaaS platform that lets merchants embed a real-time AI voice/chat agent on any storefront. It behaves like a human salesperson: it knows the merchant catalog, understands store policy, remembers context across sessions, and executes full transactions — search, compare, add to cart, and order placement.\n\nArchitected as a high-throughput monorepo: NestJS 11+ backend with Google Gemini Live API for bidirectional audio streaming, text-embedding-004 for vector RAG retrieval with fallback cascades, MongoDB for tenant-scoped business isolation, Redis 7 + BullMQ for queues and sessions, and dual billing via Stripe (USD) and bKash (BDT). Fronted by a Next.js 16+ merchant dashboard and SuperAdmin command center.",
+      techTags: ["NestJS", "Next.js 16", "Gemini Live API", "RAG / Vector", "MongoDB", "Redis", "BullMQ", "WebSockets", "Stripe", "bKash", "Docker", "Caddy"],
+      liveUrl: "http://45.132.158.59/",
+      repoUrl: "https://github.com/EnamulBokshi/Ora-voice-agent",
+      featured: true,
+      order: 1,
+    },
+    {
+      slug: "adcut-ai-video-editor",
+      title: "Adcut — AI Video Editor & Unified Timeline",
+      summary: "General-purpose AI video editor built around a unified-timeline paradigm with deterministic EditOp mutations, Skia-rendered animated captions, and FFmpeg rendering.",
+      description: "Traditional AI video tools treat editing as a black box. Adcut takes the opposite approach: raw footage lands on a real multi-track timeline, while conversational AI operations execute as deterministic timeline mutations (EditOp) with mathematical scope enforcement.\n\nRuns 100% offline out-of-the-box with bundled static FFmpeg binaries, or scales with cloud providers. Key subsystems include an intelligent multilingual rough-cut engine with whole-word boundary integrity, acoustic loudness & visual motion dynamics, Skia-powered frame-by-frame text layers (@napi-rs/canvas) bypassing FFmpeg libass limitations for complex scripts (Bengali & English), and a decoupled background worker fleet with atomic job leasing.",
+      techTags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "FFmpeg", "Skia / Canvas", "Prisma", "PostgreSQL", "Docker", "Whisper STT", "Zustand"],
+      liveUrl: null,
+      repoUrl: null,
+      featured: true,
+      order: 2,
+    },
+    {
       slug: "interactive-portfolio-v2",
       title: "Dynamic Interactive Portfolio",
       summary: "Modern developer portfolio with real-time DB-backed content, glassmorphic UI, and interactive contact inbox.",
@@ -117,7 +150,7 @@ async function main() {
       liveUrl: "https://enamulbokshi.com",
       repoUrl: "https://github.com/EnamulBokshi/portfolio-v2",
       featured: true,
-      order: 1,
+      order: 2,
     },
     {
       slug: "cloud-metrics-orchestrator",
@@ -128,7 +161,7 @@ async function main() {
       liveUrl: "https://metrics.enamul.dev",
       repoUrl: "https://github.com/EnamulBokshi/cloud-metrics",
       featured: true,
-      order: 2,
+      order: 3,
     },
     {
       slug: "realtime-collab-canvas",

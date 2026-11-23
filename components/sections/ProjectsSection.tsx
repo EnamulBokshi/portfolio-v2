@@ -31,6 +31,15 @@ const MEDIA_CAPTION_LABELS: Record<string, string> = {
   "passenger-portal": "Passenger Portal",
   "drivers":          "Driver Registry",
   "architecture":     "System Architecture",
+  "livedesk":         "Live Desk Command Center",
+  "quickstart":       "Embed Quickstart & Docs",
+  "docs":             "Integration Docs",
+  "landing":          "Storefront Landing",
+  "editor-timeline":  "Timeline & AI Co-Editor",
+  "editor-captions":  "Skia Captions & Presets",
+  "admin-console":    "GPU Fleet & Telemetry Console",
+  "landing-hero":     "Landing & Timeline Player",
+  "workspace":        "Workspace Projects",
 };
 
 function captionFromAlt(alt?: string | null): string {
@@ -46,7 +55,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [currentProject, setCurrentProject] = useState(0);
   const [currentMedia, setCurrentMedia]     = useState(0);
   const [mediaProgress, setMediaProgress]   = useState(0);   // 0–1
-  const [fitMode, setFitMode]               = useState<"cover" | "contain">("cover");
+  const [fitMode, setFitMode]               = useState<"cover" | "contain">("contain");
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   const rafRef      = useRef<number | null>(null);
@@ -141,27 +150,54 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         {currentImage ? (
           <motion.div
             key={`${currentProject}-${currentMedia}-${fitMode}`}
-            initial={{ opacity: 0, scale: 0.99 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-            className={`absolute inset-0 z-0 flex items-center justify-center ${
-              fitMode === "contain" ? "bg-[#040407] p-4 sm:p-8" : ""
-            }`}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
           >
-            <div className="relative w-full h-full">
+            {/* Ambient atmospheric blurred glow behind the screenshot */}
+            <div className="absolute inset-0 overflow-hidden opacity-30 filter blur-3xl scale-125 pointer-events-none">
               <Image
                 src={currentImage.url}
-                alt={currentImage.alt ?? proj.title}
+                alt=""
                 fill
-                className={`${
-                  fitMode === "contain"
-                    ? "object-contain"
-                    : "object-cover object-center"
-                } contrast-[1.08] brightness-[1.04] transition-all duration-500`}
-                sizes="90vw"
-                priority={currentMedia === 0 && currentProject === 0}
+                className="object-cover object-center"
+                sizes="50vw"
+                priority
               />
+            </div>
+
+            {/* Primary Sharp Screenshot Presentation — 100% uncropped in contain mode */}
+            <div
+              className={`relative w-full h-full flex items-center justify-center ${
+                fitMode === "contain"
+                  ? "pt-12 pb-32 sm:pb-36 px-4 sm:px-12"
+                  : ""
+              }`}
+            >
+              <div
+                className={`relative w-full h-full ${
+                  fitMode === "contain"
+                    ? "max-w-4xl max-h-[64vh] rounded-xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] cursor-pointer group"
+                    : ""
+                }`}
+                onClick={() => fitMode === "contain" && setIsLightboxOpen(true)}
+                title={fitMode === "contain" ? "Click to inspect full resolution" : undefined}
+              >
+                <Image
+                  src={currentImage.url}
+                  alt={currentImage.alt ?? proj.title}
+                  fill
+                  className={`${
+                    fitMode === "contain"
+                      ? "object-contain"
+                      : "object-cover object-center"
+                  } contrast-[1.08] brightness-[1.04] transition-all duration-300`}
+                  sizes="90vw"
+                  priority={currentMedia === 0 && currentProject === 0}
+                />
+              </div>
             </div>
           </motion.div>
         ) : (
@@ -176,15 +212,15 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       </AnimatePresence>
 
       {/* ── Targeted Vignette & Depth Shadow Overlays ──────────────────────── */}
-      {/* Keeps the center/top image view clear, while casting deep rich shadows behind text */}
       <div
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
-          background: `
+          background: fitMode === "cover" ? `
             linear-gradient(to top, rgba(3,3,5,0.95) 0%, rgba(3,3,5,0.75) 28%, rgba(3,3,5,0.3) 55%, transparent 100%),
-            linear-gradient(to bottom, rgba(3,3,5,0.85) 0%, rgba(3,3,5,0.3) 18%, transparent 40%),
-            radial-gradient(circle at 10% 90%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 45%, transparent 75%),
-            radial-gradient(circle at 90% 90%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, transparent 70%)
+            linear-gradient(to bottom, rgba(3,3,5,0.85) 0%, rgba(3,3,5,0.3) 18%, transparent 40%)
+          ` : `
+            linear-gradient(to top, rgba(3,3,5,0.88) 0%, rgba(3,3,5,0.45) 25%, transparent 50%),
+            linear-gradient(to bottom, rgba(3,3,5,0.6) 0%, transparent 20%)
           `,
         }}
       />
