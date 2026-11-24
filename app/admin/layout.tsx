@@ -40,8 +40,8 @@ export default function AdminLayout({
               </div>
             </div>
             <div>
-              <div className="font-heading font-bold text-sm tracking-tight text-white">Portfolio Admin</div>
-              <div className="text-[10px] text-[#94A3B8] font-mono">v2.0 · Postgres</div>
+              <div className="font-heading font-bold text-sm tracking-tight text-white">Admin Console</div>
+
             </div>
           </div>
 
@@ -53,11 +53,10 @@ export default function AdminLayout({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-mono transition-all ${
-                    isActive
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-mono transition-all ${isActive
                       ? "bg-[#7C3AED]/15 text-white border border-[#7C3AED]/30 font-medium"
                       : "text-[#94A3B8] hover:text-white hover:bg-white/[0.06]"
-                  }`}
+                    }`}
                 >
                   <Icon className={`w-4 h-4 ${isActive ? "text-[#22D3EE]" : "text-[#7C3AED]"}`} />
                   <span>{item.label}</span>

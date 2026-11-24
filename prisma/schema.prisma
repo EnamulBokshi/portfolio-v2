@@ -97,6 +97,7 @@ model CV {
   id           String   @id @default(cuid())
   fileUrl      String
   versionLabel String?
+  contentJson  String?  @db.Text
   isActive     Boolean  @default(true)
   uploadedAt   DateTime @default(now())
 }
