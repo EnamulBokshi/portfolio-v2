@@ -30,8 +30,8 @@ export function CvSection({ activeCv }: CvSectionProps) {
   const [isMaximized, setIsMaximized] = useState(false);
   const [pdfZoom, setPdfZoom] = useState(100);
 
-  const rawUrl = activeCv?.fileUrl || "/uploads/Enamul_Full_Stack_Developer_Resume.pdf";
-  const versionLabel = activeCv?.versionLabel || "Enamul_Full_Stack_Developer_Resume.pdf";
+  const rawUrl = activeCv?.fileUrl || "/uploads/Enamul_full_stack_resume.pdf";
+  const versionLabel = activeCv?.versionLabel || "Enamul_full_stack_resume.pdf";
   const lastUpdated = activeCv?.uploadedAt
     ? new Date(activeCv.uploadedAt).toLocaleDateString("en-US", {
         month: "short",

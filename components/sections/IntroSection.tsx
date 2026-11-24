@@ -39,7 +39,7 @@ export function IntroSection({ onNavigate }: IntroSectionProps) {
     <div className="flex flex-col justify-between h-full gap-4 overflow-y-auto pr-1">
       {/* ── Main Hero Section (Responsive Grid / Stack) ───────────── */}
       <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 items-center flex-1 py-1">
-        
+
         {/* Mobile-Only Avatar Display at top for clean vertical flow */}
         <div className="flex lg:hidden items-center justify-center pt-2">
           <div className="relative w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center">
@@ -48,7 +48,7 @@ export function IntroSection({ onNavigate }: IntroSectionProps) {
             <div className="absolute inset-4 rounded-full border border-white/10" />
 
             {/* Ambient Bloom */}
-            <div 
+            <div
               className="absolute inset-6 rounded-full opacity-60 pointer-events-none"
               style={{
                 background: "radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, rgba(34, 211, 238, 0.15) 50%, transparent 75%)",
@@ -113,7 +113,7 @@ export function IntroSection({ onNavigate }: IntroSectionProps) {
 
           {/* Short Bio */}
           <p className="text-xs sm:text-sm text-zinc-300 max-w-xl font-sans leading-relaxed">
-            Building scalable, production-ready web apps with Next.js, Node.js & modern full stack architecture. Based in Dhaka — crafting clean architecture and intuitive user experiences.
+            Building scalable, production-ready web apps with Next.js, Node.js & modern full stack architecture. Based in Dhaka,crafting clean architecture and intuitive user experiences.
           </p>
 
           {/* Action Buttons */}
@@ -177,14 +177,14 @@ export function IntroSection({ onNavigate }: IntroSectionProps) {
         {/* Desktop-Only Orbital Avatar Showcase (5 Cols) */}
         <div className="hidden lg:flex lg:col-span-5 items-center justify-center relative py-0">
           <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 flex items-center justify-center">
-            
+
             {/* Outer Rings */}
             <div className="absolute inset-0 rounded-full border border-white/[0.08] pointer-events-none" />
             <div className="absolute inset-4 rounded-full border border-dashed border-amber-400/20 pointer-events-none animate-[spin_60s_linear_infinite]" />
             <div className="absolute inset-8 rounded-full border border-white/[0.06] pointer-events-none" />
 
             {/* Ambient Bloom */}
-            <div 
+            <div
               className="absolute inset-10 rounded-full opacity-60 pointer-events-none"
               style={{
                 background: "radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, rgba(34, 211, 238, 0.15) 50%, transparent 75%)",

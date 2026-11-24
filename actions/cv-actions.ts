@@ -7,6 +7,14 @@ import path from "path";
 import crypto from "crypto";
 import https from "https";
 
+function safeRevalidate(path: string) {
+  try {
+    revalidatePath(path);
+  } catch {
+    // Safe fallback if called outside active Next request lifecycle
+  }
+}
+
 /**
  * Uploads a buffer to Cloudinary raw or falls back to local public/uploads directory
  */
@@ -133,8 +141,8 @@ export async function uploadCvFileAction(formData: FormData) {
       },
     });
 
-    revalidatePath("/admin/cv");
-    revalidatePath("/");
+    safeRevalidate("/admin/cv");
+    safeRevalidate("/");
     return {
       success: true,
       cv,
@@ -170,8 +178,8 @@ export async function uploadCvAction(data: {
       },
     });
 
-    revalidatePath("/admin/cv");
-    revalidatePath("/");
+    safeRevalidate("/admin/cv");
+    safeRevalidate("/");
     return { success: true, cv };
   } catch (error) {
     console.error("Failed to upload/activate CV:", error);
@@ -193,8 +201,8 @@ export async function activateCvAction(id: string) {
       data: { isActive: true },
     });
 
-    revalidatePath("/admin/cv");
-    revalidatePath("/");
+    safeRevalidate("/admin/cv");
+    safeRevalidate("/");
     return { success: true, cv };
   } catch (error) {
     console.error("Failed to activate CV:", error);
@@ -212,8 +220,8 @@ export async function deactivateCvAction(id: string) {
       data: { isActive: false },
     });
 
-    revalidatePath("/admin/cv");
-    revalidatePath("/");
+    safeRevalidate("/admin/cv");
+    safeRevalidate("/");
     return { success: true, cv };
   } catch (error) {
     console.error("Failed to deactivate CV:", error);
@@ -262,8 +270,8 @@ export async function deleteCvAction(id: string) {
       where: { id },
     });
 
-    revalidatePath("/admin/cv");
-    revalidatePath("/");
+    safeRevalidate("/admin/cv");
+    safeRevalidate("/");
     return { success: true };
   } catch (error) {
     console.error("Failed to delete CV:", error);
@@ -281,8 +289,8 @@ export async function updateCvContentAction(id: string, contentJson: string) {
       data: { contentJson },
     });
 
-    revalidatePath("/admin/cv");
-    revalidatePath("/");
+    safeRevalidate("/admin/cv");
+    safeRevalidate("/");
     return { success: true, cv };
   } catch (error) {
     console.error("Failed to update CV content:", error);
